@@ -38,6 +38,21 @@ The test app has two tabs, **ARCore** and **CameraX**, with an info overlay.
 | Rotation ARCore applies (`texAngle`) | 270 | 270 |
 | `Build.MODEL` | `TC22` | `TC22` |
 
+
+## Build and run the test app
+
+You can build the app by cloning this repo, or installalling the debug apk:
+
+```bash
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+Run it on a TC22 and a TC22R, in portrait, and compare the overlays.
+
+Sample image: TC22R (left) TC22 (right)
+<img width="767" height="770" alt="image" src="https://github.com/user-attachments/assets/ebcfbcc3-2ee2-45e3-8993-8b8fb20f425e" />
+
+
 ## Conclusion
 
 - The TC22R camera and Android camera stack work: CameraX uses the reported 270 and renders correctly.
@@ -90,18 +105,4 @@ private void detectFlip(Session session) throws Exception {
 ```
 
 Test in all four orientations before release. For 3D content, check that a placed object stays fixed in the room.
-
-## Build and run the test app
-
-Requires the Android SDK and a JDK supported by the Gradle version (Android Studio's bundled JDK works).
-
-```bash
-./gradlew assembleDebug
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-```
-
-Run it on a TC22 and a TC22R, in portrait, and compare the overlays.
-
-Sample image: TC22R (left) TC22 (right)
-<img width="767" height="770" alt="image" src="https://github.com/user-attachments/assets/ebcfbcc3-2ee2-45e3-8993-8b8fb20f425e" />
 
