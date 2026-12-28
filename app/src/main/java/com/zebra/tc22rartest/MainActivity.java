@@ -63,6 +63,7 @@ public class MainActivity extends android.app.Activity implements GLSurfaceView.
         setContentView(R.layout.activity_main);
         surfaceView = findViewById(R.id.surfaceview);
         infoView = findViewById(R.id.info);
+        TabBar.setup(this, false);
         surfaceView.setPreserveEGLContextOnPause(true);
         surfaceView.setEGLContextClientVersion(2);
         surfaceView.setEGLConfigChooser(8, 8, 8, 8, 16, 0);

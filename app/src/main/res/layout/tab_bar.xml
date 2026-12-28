@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_gravity="bottom" android:orientation="horizontal"
+    android:background="#CC000000">
+    <Button android:id="@+id/tabAr" android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:text="ARCore" />
+    <Button android:id="@+id/tabCameraX" android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:text="CameraX" />
+</LinearLayout>

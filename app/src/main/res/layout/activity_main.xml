@@ -10,4 +10,5 @@
         android:layout_margin="8dp" android:padding="6dp"
         android:background="#99000000" android:textColor="#FFFFFF"
         android:textSize="12sp" android:typeface="monospace" />
+    <include layout="@layout/tab_bar" />
 </FrameLayout>
