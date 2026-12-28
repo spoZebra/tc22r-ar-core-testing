@@ -41,7 +41,7 @@ The test app has two tabs, **ARCore** and **CameraX**, with an info overlay.
 
 ## Build and run the test app
 
-You can build the app by cloning this repo, or installalling the debug apk:
+A debug build of this app is available in app/build/outputs/apk/debug/app-debug.apk
 
 ```bash
 adb install -r app/build/outputs/apk/debug/app-debug.apk
