@@ -43,6 +43,7 @@ public class MainActivity extends android.app.Activity implements GLSurfaceView.
     private int viewportWidth, viewportHeight;
     private volatile String status = "";
     private String sensorInfo = "";
+    private volatile String arCoreRotationInfo = "";
 
     // Background renderer state
     private int textureId, program, posAttr, texAttr, samplerUniform;
@@ -202,6 +203,7 @@ public class MainActivity extends android.app.Activity implements GLSurfaceView.
             // Always recompute: cheap, and avoids relying on hasDisplayGeometryChanged()
             frame.transformCoordinates2d(Coordinates2d.OPENGL_NORMALIZED_DEVICE_COORDINATES, quadBuf,
                     Coordinates2d.TEXTURE_NORMALIZED, texBuf);
+            computeArCoreRotation();
 
             GLES20.glDisable(GLES20.GL_DEPTH_TEST);
             GLES20.glDepthMask(false);
@@ -225,6 +227,22 @@ public class MainActivity extends android.app.Activity implements GLSurfaceView.
         }
     }
 
+    /**
+     * Infers the rotation ARCore applies to the camera image from the texture coordinates it returns for
+     * the screen corners (quad order: (-1,-1), (-1,+1), (+1,-1), (+1,+1)). The angle is that of the
+     * screen-right direction in texture space; the absolute value depends on ARCore's texture convention, so
+     * compare it between devices: if ARCore honoured SENSOR_ORIENTATION, a 90 vs 270 device differ by 180.
+     */
+    private void computeArCoreRotation() {
+        float rightU = texBuf.get(4) - texBuf.get(0), rightV = texBuf.get(5) - texBuf.get(1);
+        float upU = texBuf.get(2) - texBuf.get(0), upV = texBuf.get(3) - texBuf.get(1);
+        int angle = (int) (Math.round(Math.toDegrees(Math.atan2(rightV, rightU)) / 90.0) * 90);
+        angle = ((angle % 360) + 360) % 360;
+        arCoreRotationInfo = String.format(java.util.Locale.US,
+                "ARCore texAngle=%d deg\nscreen-right->tex(%.2f,%.2f) screen-up->tex(%.2f,%.2f)",
+                angle, rightU, rightV, upU, upV);
+    }
+
     private void updateInfo(Camera camera, Frame frame) {
         Display d = getDisplay();
         int rot = d != null ? d.getRotation() * 90 : -1;
@@ -234,6 +252,7 @@ public class MainActivity extends android.app.Activity implements GLSurfaceView.
                 + "displayRotation=" + rot + "  surface=" + viewportWidth + "x" + viewportHeight
                 + "  cfgOrientation=" + getResources().getConfiguration().orientation + "\n"
                 + sensorInfo + "\n"
+                + arCoreRotationInfo + "\n"
                 + "tracking=" + camera.getTrackingState() + " " + camera.getTrackingFailureReason() + "\n"
                 + String.format("pos=(%.2f, %.2f, %.2f)\nquat=(%.2f, %.2f, %.2f, %.2f)", t[0], t[1], t[2], q[0], q[1], q[2], q[3]);
         runOnUiThread(() -> infoView.setText(text));
