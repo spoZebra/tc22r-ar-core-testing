@@ -49,7 +49,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 Run it on a TC22 and a TC22R, in portrait, and compare the overlays.
 
-Sample image: TC22R (left) TC22 (right)
+Test results with a TC22R (left) and a standard TC22 (right)
 <img width="767" height="770" alt="image" src="https://github.com/user-attachments/assets/ebcfbcc3-2ee2-45e3-8993-8b8fb20f425e" />
 
 
@@ -68,7 +68,6 @@ Rotate ARCore's output by 180° on the affected device only. Apply it when **all
 
 - `Build.MANUFACTURER` is Zebra
 - back camera `SENSOR_ORIENTATION == 270`
-- installed ARCore version is at or below the last known affected version (prevents a double flip once Google fixes it)
 
 ```java
 private void detectFlip(Session session) throws Exception {
